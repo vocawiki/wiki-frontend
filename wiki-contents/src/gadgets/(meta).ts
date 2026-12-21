@@ -46,6 +46,7 @@ export default [
 	'citizen-styles',
 	'vector-2022-styles',
 	'vector-styles',
+	'vector-js',
 	'LocalObjectStorage',
 	'libOOUIDialog',
 	'libDiscussionUtil',
