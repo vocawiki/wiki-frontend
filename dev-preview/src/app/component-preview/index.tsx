@@ -32,7 +32,7 @@ function PreviewPanel({ definition }: { definition: IslandCatalogEntry }) {
 	// 客户端由渲染服务包创建：Elysia的类型副本跨包不兼容，类型必须在它那边实例化
 	const client = createRenderClient(RENDER_SERVICE_URL)
 	// 表单控件只能给字符串，所以先把数字、日期换成coerce版本
-	const schemaProvider = new ZodProvider(definition.props)
+	const schemaProvider = new ZodProvider(definition.propsForDevForm)
 
 	const [language, setLanguage] = useState<string>('zh-hans')
 	const [jsonText, setJsonText] = useState('{}')

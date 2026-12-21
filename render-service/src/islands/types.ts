@@ -1,4 +1,5 @@
-import type * as z from 'zod'
+import type { JsonObject } from 'type-fest'
+import type * as z from 'zod/v4/core'
 
 import type { TrustedHtmlString } from '../types'
 
@@ -64,12 +65,14 @@ export interface IslandRenderResult {
 
 /** 渲染单岛的能力。`src/islands/render.tsx` 提供真实实现，测试里可以替换。 */
 export type IslandRenderer = (options: IslandRenderOptions) => Promise<IslandRenderResult>
-
+// oxlint-disable-next-line typescript/no-empty-object-type
+export type IslandPropsSchema = z.$ZodType<{}, JsonObject>
 /** 组件清单里的一项：props schema（+说明），不含React组件本身，可以进浏览器包 */
 export interface IslandCatalogEntry {
 	readonly name: string
 	readonly description?: string
-	readonly props: z.ZodObject<z.ZodRawShape>
+	readonly props: IslandPropsSchema
+	readonly propsForDevForm: z.$ZodObject & IslandPropsSchema
 }
 
 export interface IslandCatalog {

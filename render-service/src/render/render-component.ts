@@ -1,4 +1,5 @@
 import { escapeHTML } from 'radashi'
+import * as z from 'zod/v4/core'
 
 import type { IslandCatalog, IslandRenderer, IslandReport } from '../islands/types'
 import type { Logger } from '../logging'
@@ -140,7 +141,7 @@ export async function renderComponent(options: RenderComponentOptions): Promise<
 	}
 
 	// props来自wiki编辑者，先过schema：不合规的字段丢弃、类型不对就整份拒绝
-	const parsed = entry.props.safeParse(request.props)
+	const parsed = z.safeParse(entry.props, request.props)
 	if (!parsed.success) {
 		const issues = parsed.error.issues
 			.map((issue) => `${issue.path.join('.') || '(根)'}: ${issue.message}`)

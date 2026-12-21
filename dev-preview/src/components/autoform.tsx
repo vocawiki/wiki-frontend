@@ -137,9 +137,9 @@ function StringField({ id, inputProps, error }: AutoFormFieldProps) {
 }
 
 function NumberField({ id, inputProps, error }: AutoFormFieldProps) {
-	const field = useFieldContext<number>()
+	const field = useFieldContext<number | ''>()
 	const value = field.state.value
-	const valueIsNaN = Number.isNaN(value)
+	const valueIsValid = value && !Number.isNaN(value)
 	const [buffer, setBuffer] = useState<string>('')
 
 	return (
@@ -147,7 +147,7 @@ function NumberField({ id, inputProps, error }: AutoFormFieldProps) {
 			id={id}
 			name={field.name}
 			type="number"
-			value={valueIsNaN ? buffer : value.toString(10)}
+			value={valueIsValid ? value.toString(10) : buffer}
 			onChange={(event) => {
 				const newBuffer = event.currentTarget.value
 				const parsed = Number.parseInt(newBuffer, 10)

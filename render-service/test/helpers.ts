@@ -4,6 +4,7 @@ import { createIslandCatalog } from '../src/islands/catalog'
 import type {
 	IslandCatalog,
 	IslandCatalogEntry,
+	IslandPropsSchema,
 	IslandRenderOptions,
 	IslandRenderResult,
 	IslandRenderer,
@@ -120,7 +121,7 @@ export function createTestCatalog(
 	entries: readonly {
 		name: string
 		description?: string
-		props?: z.ZodObject<z.ZodRawShape>
+		props?: z.core.$ZodObject & IslandPropsSchema
 	}[] = [{ name: 'TestCard' }],
 ): IslandCatalog {
 	return createIslandCatalog(
@@ -128,6 +129,7 @@ export function createTestCatalog(
 			name: entry.name,
 			description: entry.description,
 			props: entry.props ?? testPropsSchema,
+			propsForDevForm: entry.props ?? testPropsSchema,
 		})),
 	)
 }

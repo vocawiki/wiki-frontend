@@ -27,6 +27,8 @@ export const islandManifest: readonly IslandCatalogEntry[] = Object.entries(modu
 			name: nameFromPath(path),
 			description: definition.description,
 			props: definition.props,
+			propsForDevForm:
+				'propsForDevForm' in definition ? definition.propsForDevForm : definition.props,
 		}
 	})
 	.sort((a, b) => a.name.localeCompare(b.name))
